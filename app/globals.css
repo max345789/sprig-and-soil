@@ -1,26 +1,354 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ─── Premium Botanical Palette ─── */
+
+  /* Primary → Deep forest greens with blue-green undertone */
+  --color-primary:        #132A21;
+  --color-primary-light:  #2F5643;
+  --color-primary-muted:  #6F9E81;
+
+  /* Surface → Warm ivory / honeyed cream / volcanic dark */
+  --color-surface:        #FCF8F1;
+  --color-surface-card:   #F1E8DA;
+  --color-surface-dark:   #0C0B09;
+
+  /* Accent → Burnished amber-gold */
+  --color-accent:         #B88653;
+  --color-accent-light:   #DDB48A;
+
+  /* Text → Rich espresso / warm taupe */
+  --color-text-primary:   #18140F;
+  --color-text-secondary: #675949;
+  --color-text-inverse:   #FCF8F1;
+  --color-text-accent:    #B88653;
+
+  /* Functional */
+  --color-border:         #E4D8C6;
+  --color-border-strong:  #CAB89E;
+  --color-error:          #8B2E2E;
+  --color-success:        #3A5F4A;
+  --color-whatsapp:       #25D366;
+  --color-whatsapp-dark:  #1DA855;
+
+  /* ─── Premium Gradients ─── */
+  --gradient-surface:     linear-gradient(180deg, #FCF8F1 0%, #F5EDE1 52%, #EFE3D3 100%);
+  --gradient-dark:        linear-gradient(180deg, #0C0B09 0%, #171512 48%, #0B0A08 100%);
+  --gradient-card:        linear-gradient(148deg, #F6ECDD 0%, #EEDDCA 100%);
+  --gradient-gold:        linear-gradient(135deg, #B88653 0%, #DDB48A 50%, #B88653 100%);
+  --gradient-hero:        linear-gradient(135deg, rgba(19,42,33,0.05) 0%, rgba(184,134,83,0.08) 100%);
+
+  /* ─── Premium Shadows ─── */
+  --shadow-sm:   0 1px 2px rgba(24,20,15,0.05), 0 1px 3px rgba(19,42,33,0.04);
+  --shadow-md:   0 5px 14px rgba(24,20,15,0.08), 0 2px 8px rgba(19,42,33,0.05);
+  --shadow-lg:   0 16px 48px rgba(24,20,15,0.12), 0 6px 20px rgba(19,42,33,0.08);
+  --shadow-glow: 0 0 36px rgba(184,134,83,0.16), 0 0 72px rgba(184,134,83,0.08);
+  --shadow-card: 0 1px 4px rgba(24,20,15,0.05), 0 10px 28px rgba(19,42,33,0.08);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  /* Type Scale */
+  --text-xs:   11px;
+  --text-sm:   13px;
+  --text-base: 16px;
+  --text-md:   18px;
+  --text-lg:   24px;
+  --text-xl:   36px;
+  --text-2xl:  52px;
+  --text-3xl:  72px;
+  --text-hero: clamp(42px, 8vw, 88px);
+
+  /* Spacing */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* Section padding */
+  --section-y-mobile:  64px;
+  --section-y-desktop: 120px;
+
+  /* Max content width */
+  --max-width: 1280px;
+  --content-width: 720px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ─── Base ─── */
+body {
+  background: var(--gradient-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Subtle organic noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── Typography ─── */
+h1, h2, .font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+p, a, span, button, label, li {
+  line-height: 1.7;
+}
+
+/* ─── Utility Classes ─── */
+.max-w-site {
+  max-width: var(--max-width);
+}
+
+.max-w-content {
+  max-width: var(--content-width);
+}
+
+.text-hero {
+  font-size: var(--text-hero);
+}
+
+/* ─── Premium Section Styles ─── */
+.section-surface {
+  background: var(--gradient-surface);
+  position: relative;
+}
+
+.section-dark {
+  background: var(--gradient-dark);
+  position: relative;
+}
+
+.section-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(122,175,141,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ─── Premium Card Style ─── */
+.premium-card {
+  background: var(--gradient-card);
+  box-shadow: var(--shadow-card);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(184,134,83,0.06) 0%, transparent 52%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.premium-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+/* ─── Frosted Glass Navbar ─── */
+.glass-nav {
+  background: rgba(252,248,241,0.78);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border-bottom: 1px solid rgba(228,216,198,0.7);
+}
+
+/* ─── Premium Dividers ─── */
+.premium-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-border) 20%, var(--color-accent-light) 50%, var(--color-border) 80%, transparent 100%);
+  border: none;
+}
+
+/* ─── Gold Accent Line ─── */
+.gold-line {
+  display: block;
+  width: 48px;
+  height: 1.5px;
+  background: var(--gradient-gold);
+  margin-bottom: 20px;
+}
+
+/* ─── Premium Button Glow ─── */
+.btn-premium {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.btn-premium:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-premium:hover::before {
+  opacity: 1;
+}
+
+/* ─── Testimonial Quote Glow ─── */
+.quote-accent {
+  background: linear-gradient(180deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Premium Step Number ─── */
+.step-number {
+  background: linear-gradient(180deg, var(--color-primary-muted) 0%, rgba(123,175,141,0.3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Smooth Section Transition ─── */
+.section-fade-border {
+  position: relative;
+}
+
+.section-fade-border::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--color-border-strong) 30%, var(--color-accent-light) 50%, var(--color-border-strong) 70%, transparent 100%);
+}
+
+/* ─── WhatsApp Premium ─── */
+.whatsapp-glow {
+  box-shadow: 0 4px 16px rgba(37,211,102,0.25), 0 0 40px rgba(37,211,102,0.08);
+}
+
+.whatsapp-glow:hover {
+  box-shadow: 0 6px 24px rgba(37,211,102,0.35), 0 0 60px rgba(37,211,102,0.12);
+}
+
+/* ─── Animations ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* ─── Selection Color ─── */
+::selection {
+  background: rgba(194,144,98,0.2);
+  color: var(--color-text-primary);
+}
+
+::-moz-selection {
+  background: rgba(194,144,98,0.2);
+  color: var(--color-text-primary);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ─── Premium Mobile Tab Bar ─── */
+.mobile-tab-glass {
+  background: rgba(252,248,241,0.88);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* ─── Subtle Global Color Grading ─── */
+img {
+  filter: saturate(1.06) contrast(1.05) brightness(0.98);
 }
